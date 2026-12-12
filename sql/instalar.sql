@@ -25,4 +25,7 @@
 \ir 01_control/02_ctl_funciones.sql
 \ir 01_control/03_ctl_semilla.sql
 
+\echo '== 02 bronze'
+\ir 02_bronze/00_ddl_bronze.sql
+
 \echo '== instalación terminada'
