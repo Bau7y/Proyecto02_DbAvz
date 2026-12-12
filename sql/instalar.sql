@@ -34,5 +34,6 @@
 \ir 02_bronze/05_load_bronze_bfn_saldo_inicial_cuenta.sql
 \ir 02_bronze/06_load_bronze_bfn_transaccion.sql
 \ir 02_bronze/07_load_bronze_csv_tipo_cambio.sql
+\ir 02_bronze/08_load_bronze_xlsx_sucursales.sql
 
 \echo '== instalación terminada'
