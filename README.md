@@ -141,6 +141,7 @@ Una segunda ejecución sin cambios en la fuente no agrega ni modifica filas.
 ## Estructura
 
 ```
+docs/                         diagramas, documento técnico y evidencias de las pruebas
 fuentes/                      archivos CSV / Excel
 sql/
 ├─ instalar.sql               crea todo en orden (\ir)
