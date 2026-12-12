@@ -24,11 +24,36 @@ psql -U postgres -d bfn_medallion -f sql/instalar.sql
 # 3) Indicar dónde están los archivos fuente (una vez por máquina, con "/" y sin barra final)
 psql -U postgres -d bfn_medallion -c "UPDATE ctl.parametro SET valor = 'C:/dev/Proyecto02_DbAvz/fuentes' WHERE nombre = 'ruta_fuentes';"
 
-# 4) Cargar
-psql -U postgres -d bfn_medallion -c "CALL etl.load_bronze();"
+# 4) Cargar todo el flujo Medallion (Bronze -> Silver -> Gold)
+psql -U postgres -d bfn_medallion -c "CALL etl.load_all();"
 ```
 
+También se puede ejecutar capa por capa en orden: `CALL etl.load_bronze();`, `CALL etl.load_silver();` y `CALL etl.load_gold();`.
+
 Para repetir la demo desde cero: `sql/00_setup/99_reiniciar.sql` y luego otra vez `sql/instalar.sql`.
+
+## Pruebas
+
+Los scripts en `sql/06_pruebas/` verifican la fuente, la carga inicial, la re-ejecución sin cambios, la carga incremental y el recálculo independiente de saldos (no forman parte de `instalar.sql`):
+
+```bash
+# 1) Perfilado de calidad de la fuente operacional (antes o después de cargar)
+psql -U postgres -d bfn_medallion -f sql/06_pruebas/01_perfilado.sql
+
+# 2) Conteos de aceptación (Bronze, Silver y Gold) y desglose de reglas V01–V11
+psql -U postgres -d bfn_medallion -f sql/06_pruebas/02_aceptacion.sql
+
+# 3) Idempotencia: re-ejecuta CALL etl.load_all() y comprueba 0 cambios y 0 duplicados
+psql -U postgres -d bfn_medallion -f sql/06_pruebas/03_reejecucion.sql
+
+# 4) Carga incremental: inserta 3 transacciones nuevas y valida +3 / +3 / +5 y recálculo en 2 cuentas
+psql -U postgres -d bfn_medallion -f sql/06_pruebas/04_incremental.sql
+
+# 5) Control de saldos: recalcula desde cero y compara contra gold.fact_saldo_cuenta (0 diferencias)
+psql -U postgres -d bfn_medallion -f sql/06_pruebas/05_control_saldos.sql
+```
+
+`04_incremental.sql` inserta 3 filas de prueba en `operacional.transaccion`; para volver a los conteos iniciales, ejecutar `99_reiniciar.sql` seguido de `instalar.sql`.
 
 ## Fuentes
 
