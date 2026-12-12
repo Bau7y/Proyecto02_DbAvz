@@ -4,8 +4,8 @@
 -- Depende de  : todos los procedimientos de sql/02_bronze
 -- Nota        : Todo corre en la transacción del CALL: si un paso falla se
 --               revierte la capa completa (cargas y marca de agua).
---               El orden no importa en Bronze (no hay dependencias entre tablas);
---               se deja el mismo orden del proyecto original.
+--               El orden no importa en Bronze (no hay dependencias entre tablas):
+--               primero la base operacional y luego los archivos.
 -- =============================================================================
 CREATE OR REPLACE PROCEDURE etl.load_bronze()
 LANGUAGE plpgsql

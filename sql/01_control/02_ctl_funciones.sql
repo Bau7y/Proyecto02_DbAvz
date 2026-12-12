@@ -7,11 +7,10 @@
 --               ctl.fn_try_numeric(text)           -> numeric (NULL si no convierte)
 --               ctl.fn_try_date_iso(text)          -> date    'yyyy-mm-dd'
 --               ctl.fn_try_timestamp(text)         -> timestamp(0)
--- Nota        : Equivalen a HASHBYTES('SHA2_256', CONCAT_WS(...)) y TRY_CONVERT
---               de SQL Server. Nunca lanzan error: devuelven NULL y la regla de
+-- Nota        : Las conversiones nunca lanzan error: devuelven NULL y la regla de
 --               validación correspondiente (V02/V03) descarta la fila.
 --               fn_try_timestamp acepta solo los estilos 120 ('yyyy-mm-dd hh:mi:ss')
---               y 103 ('dd/mm/yyyy hh:mi:ss'), igual que el proyecto original;
+--               y 103 ('dd/mm/yyyy hh:mi:ss');
 --               '12-30-2025' (mm-dd-yyyy) devuelve NULL a propósito (V03).
 -- =============================================================================
 

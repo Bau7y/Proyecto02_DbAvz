@@ -2,7 +2,7 @@
 -- sql/00_setup/04_operacional_datos.sql
 -- Objetivo    : Cargar los datos de la fuente (reemplaza la restauración del .bak).
 -- Depende de  : 03_operacional_ddl.sql
--- Origen      : Filas extraídas de BFN_Operacional.bak (proyecto ETL-Act02).
+-- Origen      : Filas extraídas de BFN_Operacional.bak.
 --               PostgreSQL no puede restaurar un .bak de SQL Server, así que
 --               el contenido se pasó a INSERTs sin modificar ningún valor.
 -- Esperado    : cliente 200, moneda 4, tipo_transaccion 5, cuenta 300,

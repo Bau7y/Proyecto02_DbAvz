@@ -10,8 +10,7 @@
 --               lo invoca; si algo falla, PostgreSQL revierte la carga y la
 --               marca de agua juntas, así que no se pierden filas.
 --               dwh_batch_id identifica qué lote tocó una fila; Gold lo usa
---               como marca de agua para leer de Silver solo lo que cambió
---               (cumple el papel de IdEjecucion del proyecto original).
+--               como marca de agua para leer de Silver solo lo que cambió.
 -- =============================================================================
 CREATE TABLE IF NOT EXISTS ctl.control_carga (
     proceso             varchar(60)  NOT NULL PRIMARY KEY,   -- '<esquema>.<tabla destino>'

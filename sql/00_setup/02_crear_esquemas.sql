@@ -2,7 +2,7 @@
 -- sql/00_setup/02_crear_esquemas.sql
 -- Objetivo    : Crear los esquemas de la solución dentro de bfn_medallion.
 -- Ejecutar    : psql -U postgres -d bfn_medallion -f sql/00_setup/02_crear_esquemas.sql
--- Esquemas    : operacional  fuente (réplica de BFN_Operacional)
+-- Esquemas    : operacional  fuente (datos de BFN_Operacional.bak)
 --               bronze       crudo, append-only, con hash por fila
 --               silver       limpio, tipado, deduplicado y validado (V01–V15)
 --               gold         modelo dimensional (dim_ / fact_)

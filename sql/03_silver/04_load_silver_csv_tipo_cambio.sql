@@ -1,7 +1,7 @@
 -- =============================================================================
 -- sql/03_silver/04_load_silver_csv_tipo_cambio.sql
 -- Objetivo    : Validar el tipo de cambio de Bronze y completar el calendario
---               diario en silver.csv_tipo_cambio (TipoCambioDiario del original).
+--               diario en silver.csv_tipo_cambio.
 -- Depende de  : 00_ddl_silver.sql; silver.load_bfn_moneda (corre antes);
 --               bronze.load_csv_tipo_cambio; 03_ctl_semilla.sql
 -- Reglas      : V01 (fecha + moneda) repetida: queda la versión más reciente

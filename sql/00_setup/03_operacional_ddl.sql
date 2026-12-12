@@ -1,8 +1,8 @@
 -- =============================================================================
 -- sql/00_setup/03_operacional_ddl.sql
--- Objetivo    : Tablas fuente (equivalentes a BFN_Operacional.dbo.*).
+-- Objetivo    : Tablas fuente (BFN_Operacional).
 -- Depende de  : 02_crear_esquemas.sql
--- Nota        : Mismas columnas y tipos que el .bak original de SQL Server,
+-- Nota        : Mismas columnas y tipos que el respaldo BFN_Operacional.bak,
 --               pasados a snake_case y a tipos de PostgreSQL:
 --               varchar -> varchar, char -> char, bit -> boolean,
 --               datetime2(0) -> timestamp(0), decimal(18,2) -> numeric(18,2).

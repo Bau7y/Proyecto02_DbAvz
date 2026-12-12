@@ -7,7 +7,7 @@
 --               0 cambios en la segunda
 -- Nota        : Los nombres de mes y día salen de arreglos fijos en español: no
 --               dependen del idioma del servidor. dia_semana usa isodow
---               (lunes = 1 ... domingo = 7), como SET LANGUAGE Spanish del original.
+--               (lunes = 1 ... domingo = 7).
 --               Un día ya existente nunca se modifica.
 -- =============================================================================
 CREATE OR REPLACE PROCEDURE gold.load_dim_fecha(

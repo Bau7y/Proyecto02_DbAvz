@@ -4,7 +4,7 @@
 -- Depende de  : 02_crear_esquemas.sql
 -- Nombres     : mismo nombre que en Bronze (<sistema origen>_<tabla origen>).
 --               silver.csv_tipo_cambio guarda el tipo de cambio DIARIO ya
---               completado (equivale a silver.TipoCambioDiario del original).
+--               completado.
 -- Columnas    : columnas limpias y tipadas + dwh_batch_id (lote que insertó o
 --               cambió la fila; Gold lo usa como marca de agua) + dwh_update_date.
 --               bfn_transaccion lleva además dwh_silver_id (identidad), que es la
