@@ -56,6 +56,7 @@
 \ir 04_gold/05_load_gold_dim_cliente.sql
 \ir 04_gold/06_load_gold_dim_cuenta.sql
 \ir 04_gold/07_load_gold_dim_saldo_cuenta.sql
+\ir 04_gold/08_load_gold_fact_tipo_cambio.sql
 
 \echo '== 05 orquestacion'
 \ir 05_orquestacion/01_load_bronze.sql
