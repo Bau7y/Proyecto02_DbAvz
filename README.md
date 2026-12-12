@@ -1,6 +1,6 @@
 # Proyecto02_DbAvz · BFN Medallion en PostgreSQL
 
-Réplica en **PostgreSQL** del proyecto ETL-Act02 (Banco BFN): ETL en SQL puro, **arquitectura Medallion** (Bronze → Silver → Gold), **carga incremental** y **validaciones V01–V15**.
+Solución ETL en **PostgreSQL** para el Banco Financiero Nacional (BFN): SQL puro, **arquitectura Medallion** (Bronze → Silver → Gold), **carga incremental** y **validaciones V01–V15**.
 
 - Sin SSIS: todo son procedimientos `plpgsql` que se ejecutan con `CALL`.
 - Sin auditoría: no hay tablas de errores, de filas rechazadas ni contadores de ejecución. Si un paso falla, PostgreSQL revierte la transacción completa (datos y marca de agua) y el error sale en la consola.
@@ -59,9 +59,9 @@ psql -U postgres -d bfn_medallion -f sql/06_pruebas/05_control_saldos.sql
 
 | Archivo / esquema | Contenido | Nota |
 |---|---|---|
-| `operacional` (esquema) | Cliente, Moneda, TipoTransaccion, Cuenta, SaldoInicialCuenta, Transaccion | Réplica de `BFN_Operacional.bak`. PostgreSQL no restaura un `.bak` de SQL Server: las filas se pasaron a `INSERT` sin modificar ningún valor (`04_operacional_datos.sql`) |
+| `operacional` (esquema) | Cliente, Moneda, TipoTransaccion, Cuenta, SaldoInicialCuenta, Transaccion | Datos de `BFN_Operacional.bak`. PostgreSQL no restaura un `.bak` de SQL Server: las filas se pasaron a `INSERT` sin modificar ningún valor (`04_operacional_datos.sql`) |
 | `fuentes/02_TipoCambio.csv` | Tipo de cambio USD y EUR (730 filas) | `;`, UTF-8 con BOM |
-| `fuentes/03_Sucursales.xlsx` | Catálogo de sucursales (10 filas) | Original, se conserva |
+| `fuentes/03_Sucursales.xlsx` | Catálogo de sucursales (10 filas) | Archivo fuente, se conserva |
 | `fuentes/03_Sucursales.csv` | La hoja `Sucursales` exportada tal cual | PostgreSQL no lee `.xlsx`; Bronze lee este CSV y guarda `03_Sucursales.xlsx` como `archivo_origen` |
 
 ## Esquemas
@@ -82,7 +82,7 @@ psql -U postgres -d bfn_medallion -f sql/06_pruebas/05_control_saldos.sql
 - Gold: `dim_<entidad>` / `fact_<entidad>`; claves subrogadas `<entidad>_key`.
 - Columnas técnicas con prefijo `dwh_`: `dwh_bronze_id`, `dwh_silver_id`, `dwh_row_hash`, `dwh_batch_id`, `dwh_load_date`, `dwh_update_date`.
 - Procedimientos de carga: `<capa>.load_<tabla>()`; orquestadores `etl.load_<capa>()`.
-- Las entidades y columnas de negocio conservan el nombre en español de la fuente para que se puedan comparar con el proyecto original.
+- Las entidades y columnas de negocio conservan el nombre en español de la fuente.
 
 ## Estrategia incremental
 
@@ -95,7 +95,7 @@ psql -U postgres -d bfn_medallion -f sql/06_pruebas/05_control_saldos.sql
 | `gold.fact_transaccion` | `dwh_silver_id > marca` + llave única `(id_transaccion, tipo_movimiento)` | `gold.fact_transaccion` |
 | `gold.fact_saldo_cuenta` | Recalcula solo desde el primer mes afectado de cada cuenta | `gold.fact_saldo_cuenta` |
 
-`dwh_batch_id` sale de la secuencia `ctl.seq_batch` (un valor por ejecución de cada procedimiento) y cumple el papel de `IdEjecucion` del proyecto original, sin guardar ninguna auditoría.
+`dwh_batch_id` sale de la secuencia `ctl.seq_batch` (un valor por ejecución de cada procedimiento): identifica el lote que insertó o cambió cada fila, sin guardar ninguna auditoría.
 
 Cada procedimiento corre dentro de la transacción del `CALL`: la carga y el avance de la marca de agua se confirman juntos o no se confirma nada.
 
