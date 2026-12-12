@@ -64,5 +64,6 @@
 \ir 05_orquestacion/01_load_bronze.sql
 \ir 05_orquestacion/02_load_silver.sql
 \ir 05_orquestacion/03_load_gold.sql
+\ir 05_orquestacion/04_load_all.sql
 
 \echo '== instalación terminada'
