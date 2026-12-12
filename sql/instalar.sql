@@ -53,6 +53,7 @@
 \ir 04_gold/02_load_gold_dim_moneda.sql
 \ir 04_gold/03_load_gold_dim_sucursal.sql
 \ir 04_gold/04_load_gold_dim_tipo_transaccion.sql
+\ir 04_gold/05_load_gold_dim_cliente.sql
 
 \echo '== 05 orquestacion'
 \ir 05_orquestacion/01_load_bronze.sql
