@@ -1,0 +1,53 @@
+-- Evidencia: sql/06_pruebas/02_aceptacion.sql
+-- Motor    : PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1) on x86_64-pc-linux-gnu
+-- Fecha    : 2026-12-12
+-- Comando  : psql -U postgres -d bfn_medallion -f sql/06_pruebas/02_aceptacion.sql
+-- Contexto : base recién instalada + CALL etl.load_all();
+
+              tabla              | esperado | obtenido | resultado 
+---------------------------------+----------+----------+-----------
+ bronze.bfn_moneda               |        4 |        4 | OK
+ bronze.bfn_tipo_transaccion     |        5 |        5 | OK
+ bronze.bfn_cliente              |      200 |      200 | OK
+ bronze.bfn_cuenta               |      300 |      300 | OK
+ bronze.bfn_saldo_inicial_cuenta |      300 |      300 | OK
+ bronze.bfn_transaccion          |     4999 |     4999 | OK
+ bronze.csv_tipo_cambio          |      730 |      730 | OK
+ bronze.xlsx_sucursales          |       10 |       10 | OK
+ silver.bfn_moneda               |        4 |        4 | OK
+ silver.bfn_tipo_transaccion     |        5 |        5 | OK
+ silver.xlsx_sucursales          |       10 |       10 | OK
+ silver.csv_tipo_cambio          |     1188 |     1188 | OK
+ silver.bfn_cliente              |      198 |      198 | OK
+ silver.bfn_cuenta               |      296 |      296 | OK
+ silver.bfn_saldo_inicial_cuenta |      296 |      296 | OK
+ silver.bfn_transaccion          |     4922 |     4922 | OK
+ gold.dim_fecha                  |     1096 |     1096 | OK
+ gold.dim_moneda                 |        4 |        4 | OK
+ gold.dim_sucursal               |       10 |       10 | OK
+ gold.dim_tipo_transaccion       |        5 |        5 | OK
+ gold.dim_cliente                |      198 |      198 | OK
+ gold.dim_cuenta                 |      296 |      296 | OK
+ gold.dim_saldo_cuenta           |      296 |      296 | OK
+ gold.fact_tipo_cambio           |     1188 |     1188 | OK
+ gold.fact_transaccion           |     5918 |     5918 | OK
+ gold.fact_transaccion (ORIGEN)  |     4922 |     4922 | OK
+ gold.fact_transaccion (DESTINO) |      996 |      996 | OK
+ gold.fact_saldo_cuenta          |     3848 |     3848 | OK
+(28 rows)
+
+ regla | esperado | obtenido | resultado 
+-------+----------+----------+-----------
+ V01   |        1 |        1 | OK
+ V02   |        2 |        2 | OK
+ V03   |        1 |        1 | OK
+ V04   |        1 |        1 | OK
+ V05   |        0 |        0 | OK
+ V06   |       67 |       67 | OK
+ V07   |        1 |        1 | OK
+ V08   |        1 |        1 | OK
+ V09   |        1 |        1 | OK
+ V10   |        0 |        0 | OK
+ V11   |        2 |        2 | OK
+(11 rows)
+

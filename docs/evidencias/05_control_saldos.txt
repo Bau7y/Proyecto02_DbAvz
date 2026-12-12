@@ -1,0 +1,15 @@
+-- Evidencia: sql/06_pruebas/05_control_saldos.sql
+-- Motor    : PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1) on x86_64-pc-linux-gnu
+-- Fecha    : 2026-12-12
+-- Comando  : psql -U postgres -d bfn_medallion -f sql/06_pruebas/05_control_saldos.sql
+-- Contexto : después de 04_incremental
+
+ filas_recalculadas | filas_en_fact | filas_con_diferencia | resultado 
+--------------------+---------------+----------------------+-----------
+               3848 |          3848 |                    0 | OK
+(1 row)
+
+ cuenta_key | anio_mes | saldo_final_recalc | saldo_final_fact | saldo_final_crc_recalc | saldo_final_crc_fact | movs_recalc | movs_fact 
+------------+----------+--------------------+------------------+------------------------+----------------------+-------------+-----------
+(0 rows)
+

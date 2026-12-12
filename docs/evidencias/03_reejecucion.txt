@@ -1,0 +1,67 @@
+-- Evidencia: sql/06_pruebas/03_reejecucion.sql
+-- Motor    : PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1) on x86_64-pc-linux-gnu
+-- Fecha    : 2026-12-12
+-- Comando  : psql -U postgres -d bfn_medallion -f sql/06_pruebas/03_reejecucion.sql
+-- Contexto : después de la carga inicial (segunda corrida sin cambios en la fuente)
+
+              tabla              | antes | despues | diferencia | resultado 
+---------------------------------+-------+---------+------------+-----------
+ bronze.bfn_moneda               |     4 |       4 |          0 | OK
+ bronze.bfn_tipo_transaccion     |     5 |       5 |          0 | OK
+ bronze.bfn_cliente              |   200 |     200 |          0 | OK
+ bronze.bfn_cuenta               |   300 |     300 |          0 | OK
+ bronze.bfn_saldo_inicial_cuenta |   300 |     300 |          0 | OK
+ bronze.bfn_transaccion          |  4999 |    4999 |          0 | OK
+ bronze.csv_tipo_cambio          |   730 |     730 |          0 | OK
+ bronze.xlsx_sucursales          |    10 |      10 |          0 | OK
+ silver.bfn_moneda               |     4 |       4 |          0 | OK
+ silver.bfn_tipo_transaccion     |     5 |       5 |          0 | OK
+ silver.xlsx_sucursales          |    10 |      10 |          0 | OK
+ silver.csv_tipo_cambio          |  1188 |    1188 |          0 | OK
+ silver.bfn_cliente              |   198 |     198 |          0 | OK
+ silver.bfn_cuenta               |   296 |     296 |          0 | OK
+ silver.bfn_saldo_inicial_cuenta |   296 |     296 |          0 | OK
+ silver.bfn_transaccion          |  4922 |    4922 |          0 | OK
+ gold.dim_fecha                  |  1096 |    1096 |          0 | OK
+ gold.dim_moneda                 |     4 |       4 |          0 | OK
+ gold.dim_sucursal               |    10 |      10 |          0 | OK
+ gold.dim_tipo_transaccion       |     5 |       5 |          0 | OK
+ gold.dim_cliente                |   198 |     198 |          0 | OK
+ gold.dim_cuenta                 |   296 |     296 |          0 | OK
+ gold.dim_saldo_cuenta           |   296 |     296 |          0 | OK
+ gold.fact_tipo_cambio           |  1188 |    1188 |          0 | OK
+ gold.fact_transaccion           |  5918 |    5918 |          0 | OK
+ gold.fact_saldo_cuenta          |  3848 |    3848 |          0 | OK
+(26 rows)
+
+             proceso             | marca_antes | marca_despues | diferencia | resultado 
+---------------------------------+-------------+---------------+------------+-----------
+ bronze.bfn_transaccion          |        5000 |          5000 |          0 | OK
+ gold.dim_cliente                |          13 |            13 |          0 | OK
+ gold.dim_cuenta                 |          14 |            14 |          0 | OK
+ gold.dim_moneda                 |           9 |             9 |          0 | OK
+ gold.dim_saldo_cuenta           |          15 |            15 |          0 | OK
+ gold.dim_sucursal               |          11 |            11 |          0 | OK
+ gold.dim_tipo_transaccion       |          10 |            10 |          0 | OK
+ gold.fact_saldo_cuenta          |        5918 |          5918 |          0 | OK
+ gold.fact_tipo_cambio           |          12 |            12 |          0 | OK
+ gold.fact_transaccion           |        4922 |          4922 |          0 | OK
+ silver.bfn_cliente              |         200 |           200 |          0 | OK
+ silver.bfn_cuenta               |         300 |           300 |          0 | OK
+ silver.bfn_moneda               |           4 |             4 |          0 | OK
+ silver.bfn_saldo_inicial_cuenta |         300 |           300 |          0 | OK
+ silver.bfn_tipo_transaccion     |           5 |             5 |          0 | OK
+ silver.bfn_transaccion          |        4999 |          4999 |          0 | OK
+ silver.csv_tipo_cambio          |         730 |           730 |          0 | OK
+ silver.xlsx_sucursales          |          10 |            10 |          0 | OK
+(18 rows)
+
+                      verificacion                       | duplicados | resultado 
+---------------------------------------------------------+------------+-----------
+ silver.bfn_transaccion (id_transaccion)                 |          0 | OK
+ silver.bfn_transaccion (numero_referencia)              |          0 | OK
+ gold.fact_transaccion (id_transaccion, tipo_movimiento) |          0 | OK
+ gold.fact_tipo_cambio (fecha_key, moneda_key)           |          0 | OK
+ gold.fact_saldo_cuenta (cuenta_key, anio_mes)           |          0 | OK
+(5 rows)
+
