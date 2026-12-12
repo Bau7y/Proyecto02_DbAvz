@@ -38,6 +38,7 @@
 
 \echo '== 03 silver'
 \ir 03_silver/00_ddl_silver.sql
+\ir 03_silver/01_load_silver_bfn_moneda.sql
 
 \echo '== 05 orquestacion'
 \ir 05_orquestacion/01_load_bronze.sql
