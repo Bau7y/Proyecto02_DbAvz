@@ -1,0 +1,11 @@
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Respaldos locales y temporales
+*.bak
+*.log
+tmp/
