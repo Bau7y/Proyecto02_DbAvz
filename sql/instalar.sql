@@ -23,5 +23,6 @@
 \echo '== 01 control'
 \ir 01_control/01_ctl_tablas.sql
 \ir 01_control/02_ctl_funciones.sql
+\ir 01_control/03_ctl_semilla.sql
 
 \echo '== instalación terminada'
