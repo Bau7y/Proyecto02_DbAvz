@@ -49,5 +49,6 @@
 
 \echo '== 05 orquestacion'
 \ir 05_orquestacion/01_load_bronze.sql
+\ir 05_orquestacion/02_load_silver.sql
 
 \echo '== instalación terminada'
