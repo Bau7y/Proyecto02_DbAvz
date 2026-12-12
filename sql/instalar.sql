@@ -28,5 +28,6 @@
 \echo '== 02 bronze'
 \ir 02_bronze/00_ddl_bronze.sql
 \ir 02_bronze/01_load_bronze_bfn_moneda.sql
+\ir 02_bronze/02_load_bronze_bfn_tipo_transaccion.sql
 
 \echo '== instalación terminada'
