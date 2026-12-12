@@ -30,5 +30,6 @@
 \ir 02_bronze/01_load_bronze_bfn_moneda.sql
 \ir 02_bronze/02_load_bronze_bfn_tipo_transaccion.sql
 \ir 02_bronze/03_load_bronze_bfn_cliente.sql
+\ir 02_bronze/04_load_bronze_bfn_cuenta.sql
 
 \echo '== instalación terminada'
