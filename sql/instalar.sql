@@ -47,6 +47,9 @@
 \ir 03_silver/07_load_silver_bfn_saldo_inicial_cuenta.sql
 \ir 03_silver/08_load_silver_bfn_transaccion.sql
 
+\echo '== 04 gold'
+\ir 04_gold/00_ddl_gold.sql
+
 \echo '== 05 orquestacion'
 \ir 05_orquestacion/01_load_bronze.sql
 \ir 05_orquestacion/02_load_silver.sql
