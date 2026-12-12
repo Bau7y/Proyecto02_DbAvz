@@ -1,0 +1,21 @@
+-- =============================================================================
+-- sql/instalar.sql
+-- Objetivo    : Crear (o actualizar) todos los objetos en orden, de una sola vez.
+-- Ejecutar    : 1) psql -U postgres -d postgres      -f sql/00_setup/01_crear_base.sql
+--               2) psql -U postgres -d bfn_medallion -f sql/instalar.sql
+--               3) Ajustar la ruta de los archivos (ver 03_ctl_semilla.sql):
+--                  UPDATE ctl.parametro SET valor = 'C:/.../Proyecto02_DbAvz/fuentes'
+--                   WHERE nombre = 'ruta_fuentes';
+-- Nota        : \ir incluye archivos con ruta relativa a este script, así que se
+--               puede ejecutar desde cualquier carpeta. Todo es re-ejecutable.
+--               04_operacional_datos.sql vuelve a llenar la fuente: si ya se
+--               hicieron cambios de prueba en operacional, se pierden.
+--               Cada archivo nuevo se agrega aquí en su orden.
+-- =============================================================================
+\set ON_ERROR_STOP on
+\set QUIET on
+
+\echo '== 00 setup'
+\ir 00_setup/02_crear_esquemas.sql
+
+\echo '== instalación terminada'
