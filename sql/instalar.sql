@@ -36,4 +36,7 @@
 \ir 02_bronze/07_load_bronze_csv_tipo_cambio.sql
 \ir 02_bronze/08_load_bronze_xlsx_sucursales.sql
 
+\echo '== 05 orquestacion'
+\ir 05_orquestacion/01_load_bronze.sql
+
 \echo '== instalación terminada'
