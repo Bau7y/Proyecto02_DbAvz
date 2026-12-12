@@ -20,4 +20,7 @@
 \ir 00_setup/03_operacional_ddl.sql
 \ir 00_setup/04_operacional_datos.sql
 
+\echo '== 01 control'
+\ir 01_control/01_ctl_tablas.sql
+
 \echo '== instalación terminada'
