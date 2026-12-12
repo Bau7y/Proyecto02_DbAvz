@@ -45,6 +45,7 @@
 \ir 03_silver/05_load_silver_bfn_cliente.sql
 \ir 03_silver/06_load_silver_bfn_cuenta.sql
 \ir 03_silver/07_load_silver_bfn_saldo_inicial_cuenta.sql
+\ir 03_silver/08_load_silver_bfn_transaccion.sql
 
 \echo '== 05 orquestacion'
 \ir 05_orquestacion/01_load_bronze.sql
