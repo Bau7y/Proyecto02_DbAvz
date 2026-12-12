@@ -18,5 +18,6 @@
 \echo '== 00 setup'
 \ir 00_setup/02_crear_esquemas.sql
 \ir 00_setup/03_operacional_ddl.sql
+\ir 00_setup/04_operacional_datos.sql
 
 \echo '== instalación terminada'
