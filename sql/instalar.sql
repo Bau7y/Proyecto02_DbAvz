@@ -42,6 +42,7 @@
 \ir 03_silver/02_load_silver_bfn_tipo_transaccion.sql
 \ir 03_silver/03_load_silver_xlsx_sucursales.sql
 \ir 03_silver/04_load_silver_csv_tipo_cambio.sql
+\ir 03_silver/05_load_silver_bfn_cliente.sql
 
 \echo '== 05 orquestacion'
 \ir 05_orquestacion/01_load_bronze.sql
